@@ -7,6 +7,7 @@ import net from 'node:net';
 import {Readable,Transform,pipeline} from 'node:stream';
 import {validateNetworkUrl,HostError,REDIRECT_STATUSES} from './index.js';
 import {pinnedProxyAgent} from './proxy.js';
+// leaving a note for later
 /** Server-owned provider stream: explicit Authorization is allowed; no source jar or Cookie is used. */
 export async function requestPinnedStream(url:string,options:{method:'GET'|'POST';headers?:Record<string,string>;body?:string;signal?:AbortSignal;followRedirects:false;allowLoopback?:boolean;allowHttpsPort?:boolean}):Promise<Response>{
   if(!['GET','POST'].includes(options.method)||options.followRedirects!==false||(options.method==='POST'&&(typeof options.body!=='string'||Buffer.byteLength(options.body)>8*1024*1024))||(options.method==='GET'&&options.body!==undefined))throw new HostError('CONFIG','invalid provider stream request');if(options.signal?.aborted)throw toAbortError(options.signal);

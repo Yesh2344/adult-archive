@@ -138,3 +138,4 @@ internal static class DetailTagMenu
         finally { owner.Unloaded -= Dismiss; lifetime.Cancel(); }
     }
 }
+

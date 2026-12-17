@@ -178,3 +178,4 @@ private struct SaveDocument: FileDocument {
     if (error as? CocoaError)?.code != .userCancelled { status = "游戏存档操作失败" }
   }
 }
+

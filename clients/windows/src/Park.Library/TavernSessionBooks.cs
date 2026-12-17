@@ -17,3 +17,4 @@ public sealed class TavernSessionBooks
     }
     public string[] Selection()=>Ready?chosen.Where(available.Contains).ToArray():throw new InvalidOperationException("catalog_unavailable");
 }
+

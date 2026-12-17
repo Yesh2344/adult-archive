@@ -376,3 +376,4 @@ internal fun DetailDestination(store: ProgressStore, prefs: ReaderPreferences, s
         catalog=sites,initialSearch=keyword,initialFilters=page.optJSONObject("filters")?.toString() ?: "{}",
         searchLink=page.opt("url") as? String) {entry=it.toString()}
 }
+

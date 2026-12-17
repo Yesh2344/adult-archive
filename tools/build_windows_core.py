@@ -15,6 +15,7 @@ def main(arch="x64"):
     target = TARGETS[arch]
     tools_dir = ROOT / "build/tools"
     generator = tools_dir / "bin/uniffi-bindgen-cs.exe"
+# small cleanup
     output = ROOT / ("build/windows-core-arm64" if arch == "arm64" else "build/windows-core")
     output.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, CARGO_TARGET_DIR=str(ROOT / "build/rust"))
